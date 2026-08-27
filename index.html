@@ -1864,33 +1864,12 @@ return`${VIDKING_BASE}/embed/tv/${id}/${season}/${episode}?color=e50914&autoPlay
 
 function updatePlayerPermissions(){
 
-if(adProtection){
+player.removeAttribute("sandbox");
 
-player.removeAttribute(
-"sandbox"
-);
-
-playerStatus.textContent=
-"Ad protection: ON";
-
-return;
-
-}
-
-player.setAttribute(
-"sandbox",
-[
-"allow-scripts",
-"allow-same-origin",
-"allow-forms",
-"allow-presentation",
-"allow-modals",
-"allow-popups"
-].join(" ")
-);
-
-playerStatus.textContent=
-"Ad protection: OFF";
+playerStatus.textContent =
+adProtection
+? "Ad protection: ON"
+: "Ad protection: OFF";
 
 }
 
@@ -1928,28 +1907,6 @@ adProtection
 
 updateAdToggleUI();
 
-if(
-playerModal.classList.contains(
-"active"
-)&&
-player.src
-){
-
-const source=
-player.src;
-
-player.src="";
-
-setTimeout(
-()=>{
-
-player.src=source;
-
-},
-50
-);
-
-}
 
 });
 
